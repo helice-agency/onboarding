@@ -48,7 +48,7 @@ main{margin-top:-52px;padding:0 16px 60px}
 </style></head><body>
 <header class="top"><div class="wrap"><svg class="logo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 464 67"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 2h14v24h65v38H65V40H0z" clip-rule="evenodd"/><path fill="#FFFFFF" d="M0 64V50h14v14zM65 16V2h14v14z"/><path fill="#FF6C00" d="M100 16V2h72v14z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M201 2h-14v62h68V50h-54z" clip-rule="evenodd"/><path fill="#FFFFFF" d="M266 2h14v62h-14z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M100 26v38h74V50h-60V40h42V26z" clip-rule="evenodd"/><path fill="#FFFFFF" d="M390 16V2h72v14z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M390 26v38h74V50h-60V40h42V26zM372.328 49.043C365.473 59.718 351.777 67 336 67c-22.645 0-41-14.998-41-33.5C295 14.999 313.355 0 336 0c16.207 0 30.219 7.684 36.875 18.837l-13.637 5.373C355.023 17.557 346.422 13 336.5 13c-14.082 0-25.5 9.178-25.5 20.5S322.418 54 336.5 54c10.25 0 19.09-4.864 23.141-11.877z" clip-rule="evenodd"/></svg>
 <h1 id="hi">Bienvenidos a HÉLICE</h1>
-<p id="intro">Gracias por su confianza en HÉLICE. Nos da mucho gusto iniciar esta etapa juntos. Para empezar a trabajar necesitamos algunos datos y accesos; solo verán lo que aplica a los servicios que contrataron. Les tomará unos minutos.</p>
+<p id="intro">Gracias por su confianza en HÉLICE. Nos da mucho gusto iniciar esta etapa juntos. Para empezar a trabajar necesitamos algunos datos y accesos.</p>
 </div></header>
 <main><div class="wrap" id="app"></div></main>
 <script>
@@ -78,7 +78,7 @@ if (DATA.error) {
     else { i = el('input'); i.type = { pass: 'text', email: 'email', tel: 'tel', url: 'url', file: 'file' }[f.t] || 'text'; if (f.t === 'file') i.accept = 'application/pdf'; if (f.t === 'pass') i.autocomplete = 'off'; }
     i.id = id; i.name = f.k; if (f.ph) i.placeholder = f.ph; if (f.pre && DATA.pre[f.pre]) i.value = DATA.pre[f.pre];
     w.append(i);
-    if (f.s) w.append(el('div', 'lock', 'Se guarda en un registro restringido que solo ven pocas personas.'));
+    if (f.s) w.append(el('div', 'lock', 'Se guarda el registro en un lugar seguro.'));
     w.append(el('div', 'e', f.t === 'file' ? 'Suban la constancia en PDF.' : f.pat ? 'Revisen el formato.' : 'Este dato es obligatorio.'));
     return w;
   };
@@ -109,14 +109,17 @@ if (DATA.error) {
     form.append(c);
   });
   const alerta = el('div', 'alert'); const btn = el('button', 'send', 'Enviar información'); btn.type = 'submit'; form.append(alerta, btn);
+  const pdfError = f => !f ? 'Suban la constancia en PDF.' : !(f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) ? 'El archivo debe ser PDF.' : f.size > 10e6 ? 'El archivo pesa ' + (f.size / 1048576).toFixed(1) + ' MB; el máximo es 10 MB.' : '';
   form.addEventListener('input', e => { const w = e.target.closest('.f'); if (w) w.classList.remove('bad'); });
+  form.addEventListener('change', e => { const i = e.target; if (i.type !== 'file') return; const w = i.closest('.f'), m = pdfError(i.files[0]);
+    w.querySelector('.e').textContent = m || 'Suban la constancia en PDF.'; w.classList.toggle('bad', !!m && !!i.files[0]); });
   const visible = x => !x.closest('[hidden]');
   form.addEventListener('submit', ev => {
     ev.preventDefault(); alerta.textContent = '';
     const ans = {}; let primero = null, file = null;
     form.querySelectorAll('.q').forEach(w => { if (!visible(w)) return; const r = w.querySelector('input:checked'); if (r) ans[w.dataset.k] = r.value; else if (w.dataset.req) { w.classList.add('bad'); primero = primero || w; } });
     form.querySelectorAll('.f').forEach(w => { if (!visible(w)) return; const i = w.querySelector('input,select,textarea'); let v = i.type === 'file' ? i.files[0] : i.value.trim(); let ok = true;
-      if (i.type === 'file') { if (v && (v.type !== 'application/pdf' || v.size > 10e6)) ok = false; if (!v && w.dataset.req) ok = false; file = v || file; }
+      if (i.type === 'file') { const m = v ? pdfError(v) : ''; if (m) { ok = false; w.querySelector('.e').textContent = m; } if (!v && w.dataset.req) ok = false; if (!m) file = v || file; }
       else { if (!v && w.dataset.req) ok = false; if (v && w.dataset.pat && !new RegExp(w.dataset.pat).test(v)) ok = false; if (v && i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) ok = false; if (v) ans[w.dataset.k] = v; }
       if (!ok) { w.classList.add('bad'); primero = primero || w; } });
     if (primero) { alerta.textContent = 'Revisen los campos marcados en rojo.'; primero.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
