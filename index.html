@@ -70,7 +70,7 @@ if (DATA.error) {
   const form = el('form'); form.noValidate = true; app.append(form);
   let n = 0;
   const campo = (f) => {
-    const w = el('div', 'f'); w.dataset.k = f.k; if (f.req) w.dataset.req = 1; if (f.pat) w.dataset.pat = f.pat;
+    const w = el('div', 'f'); w.dataset.k = f.k; w.dataset.t = f.t || ''; if (f.req) w.dataset.req = 1; if (f.pat) w.dataset.pat = f.pat;
     const id = 'f_' + f.k, lb = el('label', '', f.l); lb.htmlFor = id; if (f.req) { const s = el('span', 'req', ' *'); lb.append(s); } w.append(lb);
     let i;
     if (f.t === 'select') { i = el('select'); i.append(new Option('Elige una opción', '')); f.o.forEach(o => i.append(new Option(o, o))); }
@@ -90,8 +90,9 @@ if (DATA.error) {
     return a;
   };
   DATA.blocks.forEach(b => {
-    const c = el('section', 'card'), h = el('h2'); n++;
-    h.append(el('span', 'n', n), document.createTextNode(b.t)); c.append(h);
+    const c = el('section', 'card'), h = el('h2');
+    h.append(el('span', 'n', ''), document.createTextNode(b.t)); c.append(h);
+    if (b.dep) { c.dataset.depK = b.dep.k; c.dataset.depV = JSON.stringify(b.dep.v); }
     if (b.sub) c.append(el('p', 'sub', b.sub));
     const bd = el('div', 'bd'); c.append(bd);
     if (b.id === 'contacto') { const p = el('div', 'pre'); [['Empresa', 'empresa'], ['Contacto', 'nombre'], ['Correo', 'correo'], ['Teléfono', 'telefono']].filter(([l, k]) => DATA.pre[k]).forEach(([l, k]) => { const d = el('div'); d.append(el('span', '', l + ': '), document.createTextNode(DATA.pre[k] || '')); p.append(d); }); bd.append(p); }
@@ -108,19 +109,36 @@ if (DATA.error) {
     (b.f || []).forEach(f => bd.append(campo(f)));
     form.append(c);
   });
+  const numerar = () => { let k = 0; form.querySelectorAll('section.card').forEach(c => { if (!c.hidden) c.querySelector('.n').textContent = ++k; }); };
+  const deps = () => { form.querySelectorAll('section[data-dep-k]').forEach(c => {
+    if (!form.querySelector('input[name="' + c.dataset.depK + '"]')) { c.hidden = false; return; }
+    const r = form.querySelector('input[name="' + c.dataset.depK + '"]:checked');
+    c.hidden = !r || JSON.parse(c.dataset.depV).indexOf(r.value) < 0; }); numerar(); };
+  form.addEventListener('change', e => { if (e.target.type === 'radio') deps(); });
+  deps();
   const alerta = el('div', 'alert'); const btn = el('button', 'send', 'Enviar información'); btn.type = 'submit'; form.append(alerta, btn);
   const pdfError = f => !f ? 'Suban la constancia en PDF.' : !(f.type === 'application/pdf' || /\.pdf$/i.test(f.name)) ? 'El archivo debe ser PDF.' : f.size > 10e6 ? 'El archivo pesa ' + (f.size / 1048576).toFixed(1) + ' MB; el máximo es 10 MB.' : '';
   form.addEventListener('input', e => { const w = e.target.closest('.f'); if (w) w.classList.remove('bad'); });
   form.addEventListener('change', e => { const i = e.target; if (i.type !== 'file') return; const w = i.closest('.f'), m = pdfError(i.files[0]);
     w.querySelector('.e').textContent = m || 'Suban la constancia en PDF.'; w.classList.toggle('bad', !!m && !!i.files[0]); });
   const visible = x => !x.closest('[hidden]');
+  const revisar = (w, v) => {
+    const t = w.dataset.t, k = w.dataset.k;
+    if (!v) return w.dataset.req ? 'Este dato es obligatorio.' : '';
+    if (t === 'email' && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(v)) return 'Revisen el correo, por ejemplo nombre@empresa.com.';
+    if (t === 'tel' && v.replace(/\D/g, '').length < 10) return 'Escriban un teléfono de al menos 10 dígitos.';
+    if (t === 'url' && !/^(https?:\/\/)?([\w-]+\.)+[a-z]{2,}(:\d+)?([\/?#]\S*)?$/i.test(v)) return 'Escriban un link válido, por ejemplo https://drive.google.com/...';
+    if (w.dataset.pat && !new RegExp(w.dataset.pat).test(v)) return k === 'rfc' ? 'Revisen el RFC: 12 caracteres (empresa) o 13 (persona física).' : k === 'gads_id' ? 'El ID tiene el formato 123-456-7890.' : 'Revisen el formato.';
+    return '';
+  };
   form.addEventListener('submit', ev => {
     ev.preventDefault(); alerta.textContent = '';
     const ans = {}; let primero = null, file = null;
     form.querySelectorAll('.q').forEach(w => { if (!visible(w)) return; const r = w.querySelector('input:checked'); if (r) ans[w.dataset.k] = r.value; else if (w.dataset.req) { w.classList.add('bad'); primero = primero || w; } });
     form.querySelectorAll('.f').forEach(w => { if (!visible(w)) return; const i = w.querySelector('input,select,textarea'); let v = i.type === 'file' ? i.files[0] : i.value.trim(); let ok = true;
       if (i.type === 'file') { const m = v ? pdfError(v) : ''; if (m) { ok = false; w.querySelector('.e').textContent = m; } if (!v && w.dataset.req) ok = false; if (!m) file = v || file; }
-      else { if (!v && w.dataset.req) ok = false; if (v && w.dataset.pat && !new RegExp(w.dataset.pat).test(v)) ok = false; if (v && i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) ok = false; if (v) ans[w.dataset.k] = v; }
+      else { const m = revisar(w, v); if (m) { ok = false; w.querySelector('.e').textContent = m; }
+        else if (v) { if (w.dataset.t === 'url' && !/^https?:\/\//i.test(v)) v = 'https://' + v; if (w.dataset.k === 'rfc') v = v.toUpperCase(); ans[w.dataset.k] = v; } }
       if (!ok) { w.classList.add('bad'); primero = primero || w; } });
     if (primero) { alerta.textContent = 'Revisen los campos marcados en rojo.'; primero.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
     btn.disabled = true; btn.textContent = 'Enviando...';
