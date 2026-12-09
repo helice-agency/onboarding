@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>HÉLICE · Bienvenida</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0B2388;--or:#FF6C00;--bg:#f3f5fb;--card:#fff;--ink:#121833;--mut:#5b6382;--line:#dfe3f0;--err:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif}
+.top{background:var(--navy);color:#fff;padding:28px 20px 72px}
+.wrap{max-width:720px;margin:0 auto}
+.logo{height:26px;width:auto;display:block}
+.top h1{font-size:28px;line-height:1.15;margin:26px 0 8px}
+.top p{margin:0;color:#d6dcff;max-width:60ch}
+main{margin-top:-52px;padding:0 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.card h2{margin:0;font-size:18px;padding:14px 20px;border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center}
+.card h2 .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--or);color:#fff;font-size:13px;display:grid;place-items:center}
+.sub{margin:0;padding:12px 20px 0;color:var(--mut);font-size:15px}
+.bd{padding:12px 20px 18px}
+.q{padding:10px 0}
+.q>.l{font-weight:600;margin-bottom:8px}
+.req{color:var(--or)}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;cursor:pointer;min-height:44px}
+.opt input{width:18px;height:18px;accent-color:var(--navy);margin:0}
+.opt:has(input:checked){border-color:var(--navy);background:#eef1ff}
+.ans{margin-top:10px;padding:12px 14px;border-left:3px solid var(--or);background:#fff7f0;border-radius:0 10px 10px 0}
+.ans[hidden]{display:none}
+.info{margin:0 0 6px}
+.mails{margin:4px 0 8px;padding:0;list-style:none;font-family:Consolas,monospace;font-size:14px}
+.mails li{padding:2px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cp{font:600 12px Inter,Arial;border:1px solid var(--line);background:#fff;border-radius:6px;padding:4px 8px;cursor:pointer;color:var(--navy)}
+.f{margin-top:10px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;font:16px Inter,Arial;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.f textarea{min-height:80px;resize:vertical}
+.f input:focus,.f select:focus,.f textarea:focus,.opt:focus-within{outline:2px solid var(--or);outline-offset:1px}
+.bad input,.bad select,.bad textarea,.bad .opts{outline:2px solid var(--err);outline-offset:2px;border-radius:8px}
+.e{color:var(--err);font-size:13px;margin-top:4px;display:none}.bad>.e{display:block}
+.lock{font-size:12px;color:var(--mut);margin-top:4px}
+.pre{background:#f6f7fc;border-radius:10px;padding:10px 14px;margin:0 0 6px;font-size:15px}
+.pre div span{color:var(--mut)}
+.send{display:block;width:100%;font:700 17px Inter,Arial;background:var(--or);color:#fff;border:0;border-radius:12px;padding:16px;cursor:pointer;min-height:52px}
+.send:disabled{opacity:.6;cursor:wait}
+.msg{text-align:center;padding:40px 24px}
+.msg h2{font-size:24px;margin:0 0 8px;border:0;display:block}
+.alert{color:var(--err);text-align:center;margin:10px 0;font-weight:600}
+@media(max-width:600px){.top h1{font-size:23px}.card h2,.bd,.sub{padding-left:16px;padding-right:16px}}
+</style></head><body>
+<header class="top"><div class="wrap"><svg class="logo" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 464 67"><path fill="#FFFFFF" fill-rule="evenodd" d="M0 2h14v24h65v38H65V40H0z" clip-rule="evenodd"/><path fill="#FFFFFF" d="M0 64V50h14v14zM65 16V2h14v14z"/><path fill="#FF6C00" d="M100 16V2h72v14z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M201 2h-14v62h68V50h-54z" clip-rule="evenodd"/><path fill="#FFFFFF" d="M266 2h14v62h-14z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M100 26v38h74V50h-60V40h42V26z" clip-rule="evenodd"/><path fill="#FFFFFF" d="M390 16V2h72v14z"/><path fill="#FFFFFF" fill-rule="evenodd" d="M390 26v38h74V50h-60V40h42V26zM372.328 49.043C365.473 59.718 351.777 67 336 67c-22.645 0-41-14.998-41-33.5C295 14.999 313.355 0 336 0c16.207 0 30.219 7.684 36.875 18.837l-13.637 5.373C355.023 17.557 346.422 13 336.5 13c-14.082 0-25.5 9.178-25.5 20.5S322.418 54 336.5 54c10.25 0 19.09-4.864 23.141-11.877z" clip-rule="evenodd"/></svg>
+<h1 id="hi">Bienvenidos a HÉLICE</h1>
+<p id="intro">Gracias por su confianza en HÉLICE. Nos da mucho gusto iniciar esta etapa juntos. Para empezar a trabajar necesitamos algunos datos y accesos; solo verán lo que aplica a los servicios que contrataron. Les tomará unos minutos.</p>
+</div></header>
+<main><div class="wrap" id="app"></div></main>
+<script>
+(async () => {
+const API = 'https://script.google.com/macros/s/AKfycbyH3siYXvZTb7tUaZL0ocSfCBd8dAfGpdrWpRApK32rGOj2420YBRQ0GatUm7eDhsT8qw/exec';
+const app0 = document.getElementById('app');
+app0.innerHTML = '<div class="card msg"><h2>Cargando su formulario...</h2></div>';
+let DATA;
+try { DATA = await fetch(API + '?api=datos&t=' + encodeURIComponent(new URLSearchParams(location.search).get('t') || '')).then(r => r.json()); }
+catch (e) { DATA = { error: 'No pudimos cargar el formulario. Revisen su conexión e intenten de nuevo.' }; }
+app0.innerHTML = '';
+const app = document.getElementById('app');
+const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
+if (DATA.error) {
+  const c = el('div', 'card msg'); c.append(el('h2', '', DATA.error)); app.append(c);
+  document.getElementById('intro').remove();
+} else {
+  document.getElementById('hi').textContent = 'Bienvenidos a HÉLICE, ' + DATA.empresa;
+  const form = el('form'); form.noValidate = true; app.append(form);
+  let n = 0;
+  const campo = (f) => {
+    const w = el('div', 'f'); w.dataset.k = f.k; if (f.req) w.dataset.req = 1; if (f.pat) w.dataset.pat = f.pat;
+    const id = 'f_' + f.k, lb = el('label', '', f.l); lb.htmlFor = id; if (f.req) { const s = el('span', 'req', ' *'); lb.append(s); } w.append(lb);
+    let i;
+    if (f.t === 'select') { i = el('select'); i.append(new Option('Elige una opción', '')); f.o.forEach(o => i.append(new Option(o, o))); }
+    else if (f.t === 'area') i = el('textarea');
+    else { i = el('input'); i.type = { pass: 'text', email: 'email', tel: 'tel', url: 'url', file: 'file' }[f.t] || 'text'; if (f.t === 'file') i.accept = 'application/pdf'; if (f.t === 'pass') i.autocomplete = 'off'; }
+    i.id = id; i.name = f.k; if (f.ph) i.placeholder = f.ph; if (f.pre && DATA.pre[f.pre]) i.value = DATA.pre[f.pre];
+    w.append(i);
+    if (f.s) w.append(el('div', 'lock', 'Se guarda en un registro restringido que solo ven pocas personas.'));
+    w.append(el('div', 'e', f.t === 'file' ? 'Suban la constancia en PDF.' : f.pat ? 'Revisen el formato.' : 'Este dato es obligatorio.'));
+    return w;
+  };
+  const respuesta = (r) => {
+    const a = el('div', 'ans'); a.hidden = true;
+    if (r.info) a.append(el('p', 'info', r.info));
+    if (r.mails) { const u = el('ul', 'mails'); r.mails.forEach(m => { const li = el('li'); li.append(el('span', '', m)); const b = el('button', 'cp', 'Copiar'); b.type = 'button'; b.onclick = () => navigator.clipboard && navigator.clipboard.writeText(m).then(() => { b.textContent = 'Copiado'; setTimeout(() => b.textContent = 'Copiar', 1500); }); li.append(b); u.append(li); }); a.append(u); }
+    (r.f || []).forEach(f => a.append(campo(f)));
+    return a;
+  };
+  DATA.blocks.forEach(b => {
+    const c = el('section', 'card'), h = el('h2'); n++;
+    h.append(el('span', 'n', n), document.createTextNode(b.t)); c.append(h);
+    if (b.sub) c.append(el('p', 'sub', b.sub));
+    const bd = el('div', 'bd'); c.append(bd);
+    if (b.id === 'contacto') { const p = el('div', 'pre'); [['Empresa', 'empresa'], ['Contacto', 'nombre'], ['Correo', 'correo'], ['Teléfono', 'telefono']].filter(([l, k]) => DATA.pre[k]).forEach(([l, k]) => { const d = el('div'); d.append(el('span', '', l + ': '), document.createTextNode(DATA.pre[k] || '')); p.append(d); }); bd.append(p); }
+    (b.qs || []).forEach(q => {
+      const w = el('div', 'q'); w.dataset.k = q.k; if (q.req) w.dataset.req = 1;
+      const l = el('div', 'l', q.l); if (q.req) l.append(el('span', 'req', ' *')); w.append(l);
+      const os = el('div', 'opts'), panes = {};
+      q.o.forEach(o => { const lab = el('label', 'opt'), r = el('input'); r.type = 'radio'; r.name = q.k; r.value = o; lab.append(r, document.createTextNode(o)); os.append(lab); });
+      w.append(os, el('div', 'e', 'Elijan una opción.'));
+      Object.keys(q.a || {}).forEach(o => { panes[o] = respuesta(q.a[o]); w.append(panes[o]); });
+      os.addEventListener('change', e => { Object.keys(panes).forEach(o => panes[o].hidden = o !== e.target.value); w.classList.remove('bad'); });
+      bd.append(w);
+    });
+    (b.f || []).forEach(f => bd.append(campo(f)));
+    form.append(c);
+  });
+  const alerta = el('div', 'alert'); const btn = el('button', 'send', 'Enviar información'); btn.type = 'submit'; form.append(alerta, btn);
+  form.addEventListener('input', e => { const w = e.target.closest('.f'); if (w) w.classList.remove('bad'); });
+  const visible = x => !x.closest('[hidden]');
+  form.addEventListener('submit', ev => {
+    ev.preventDefault(); alerta.textContent = '';
+    const ans = {}; let primero = null, file = null;
+    form.querySelectorAll('.q').forEach(w => { if (!visible(w)) return; const r = w.querySelector('input:checked'); if (r) ans[w.dataset.k] = r.value; else if (w.dataset.req) { w.classList.add('bad'); primero = primero || w; } });
+    form.querySelectorAll('.f').forEach(w => { if (!visible(w)) return; const i = w.querySelector('input,select,textarea'); let v = i.type === 'file' ? i.files[0] : i.value.trim(); let ok = true;
+      if (i.type === 'file') { if (v && (v.type !== 'application/pdf' || v.size > 10e6)) ok = false; if (!v && w.dataset.req) ok = false; file = v || file; }
+      else { if (!v && w.dataset.req) ok = false; if (v && w.dataset.pat && !new RegExp(w.dataset.pat).test(v)) ok = false; if (v && i.type === 'email' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)) ok = false; if (v) ans[w.dataset.k] = v; }
+      if (!ok) { w.classList.add('bad'); primero = primero || w; } });
+    if (primero) { alerta.textContent = 'Revisen los campos marcados en rojo.'; primero.scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+    btn.disabled = true; btn.textContent = 'Enviando...';
+    const fin = () => { app.innerHTML = ''; const c = el('div', 'card msg'); c.append(el('h2', '', 'Gracias, recibimos su información.'), el('p', '', 'El equipo de HÉLICE les avisará cuando los accesos estén verificados.')); app.append(c); document.getElementById('intro').remove(); scrollTo(0, 0); };
+    const fallo = e => { btn.disabled = false; btn.textContent = 'Enviar información'; alerta.textContent = 'No se pudo enviar: ' + (e && e.message ? e.message : 'intenten de nuevo.'); };
+    const mandar = arch => fetch(API, { method: 'POST', body: JSON.stringify({ accion: 'enviar', token: DATA.token, ans: ans, archivo: arch }) })
+      .then(r => r.json()).then(j => j.ok ? fin() : fallo({ message: j.error })).catch(() => fallo());
+    if (file) { const fr = new FileReader(); fr.onload = () => mandar({ datos: String(fr.result).split(',')[1] }); fr.onerror = () => fallo({ message: 'no se pudo leer el archivo.' }); fr.readAsDataURL(file); }
+    else mandar(null);
+  });
+}
+})();
+</script></body></html>
